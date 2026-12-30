@@ -1,0 +1,38 @@
+1 ICON "../assets/logo.ico"
+
+101 RCDATA "../third_party/windivert/WinDivert.dll"
+102 RCDATA "../third_party/windivert/WinDivert64.sys"
+103 RCDATA "notices.txt"
+104 RCDATA "../LICENSE"
+105 RCDATA "../third_party/windivert/LICENSE.txt"
+
+1 24 "etu.manifest"
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS 0x40004L
+FILETYPE 0x1L
+FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "elistrrdev"
+            VALUE "FileDescription", "ETU Macros"
+            VALUE "FileVersion", "1.0.0"
+            VALUE "InternalName", "ETU-Macros"
+            VALUE "LegalCopyright", "Copyright (c) 2026 elistrrdev. All rights reserved."
+            VALUE "OriginalFilename", "ETU-Macros.exe"
+            VALUE "ProductName", "ETU Macros"
+            VALUE "ProductVersion", "1.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

@@ -1,0 +1,58 @@
+ETU MACROS LICENSE
+
+Copyright (c) 2026 elistrrdev. All rights reserved.
+
+In this license, "ETU" means ETU Macros with everything that belongs to it: the program, the source code, the texts, the design, the name and the logo. "You" means everyone who uses ETU. ETU belongs to elistrrdev. You get the right to use it, but it is not sold to you, and it is not open source.
+
+
+1. WHAT YOU MAY DO
+
+- Use the official ETU for free, on as many of your own computers as you want, for yourself and not for business.
+- Change everything that ETU lets you change inside of the program: macros, keys, timings, profiles, colors and all other settings.
+- Make your own macros with the functions inside of ETU, use them and share them. What you make there belongs to you.
+- Share your own profiles and your ETUSettings.json.
+- Show ETU in videos, streams and pictures, also when you earn money with them.
+- Share the link to the official ETU page.
+- Read the source code where elistrrdev has published it, to see how ETU works.
+
+
+2. WHAT YOU MAY NOT DO
+
+Without written permission from elistrrdev, you may not:
+
+- copy the source code or parts of it, use it in another project, or build your own version of ETU from it,
+- change ETU itself, or publish a changed version of it,
+- upload ETU again, put it into a pack, or offer it for download anywhere else, please share the official link instead,
+- sell ETU, rent it out, or earn money with ETU itself,
+- say that ETU is from you, or remove the name, the copyright or this license,
+- use the name or the logo of ETU for something else, or make other people believe that a fake or changed ETU is the real one,
+- take ETU apart (reverse engineering) to copy how it is made.
+
+Where the law gives you a right that nobody can take away from you, or where the rules of the website that hosts the source code give its users a right (for example to view it or to fork it there), this license does not limit it. Everything that is not allowed here stays with elistrrdev.
+
+
+3. PARTS FROM OTHER PEOPLE
+
+ETU contains WinDivert, Dear ImGui and a few small parts of it. They belong to their authors and have their own licenses, which you find in ETU under Settings, About. Sections 1 and 2 do not limit any right that these licenses give you.
+
+WinDivert is used under the GNU Lesser General Public License, version 3. You may change WinDivert and use your own version of it with ETU: put your WinDivert.dll and WinDivert64.sys beside ETU-Macros.exe and turn on "Use my own WinDivert files" on the page of the Lag Switch. You may also reverse engineer ETU as far as you need it to find errors in your changed WinDivert.
+
+
+4. ROBLOX
+
+ETU has nothing to do with Roblox Corporation and is not supported by it. Games and Roblox can have rules against macros. You decide where you use ETU, and you are responsible for what happens to your account.
+
+
+5. NO WARRANTY
+
+ETU is free and comes "as is", without any warranty. As far as the law allows it, elistrrdev is not responsible for any damage, lost data, or banned or limited accounts that come from using ETU or from not being able to use it. This does not limit any responsibility that the law does not allow to be excluded, for example for intent or gross negligence, and it does not take away your rights as a consumer.
+
+
+6. END OF THIS LICENSE
+
+If you break this license, you lose the right to use ETU and have to delete your copies of it. elistrrdev can change this license for new versions of ETU. The version that you already have keeps the license it came with.
+
+If one part of this license is not valid, the other parts still are.
+
+
+Questions, or something you want to do that is not allowed here? Ask elistrrdev on the official ETU page.

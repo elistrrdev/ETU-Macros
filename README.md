@@ -18,6 +18,10 @@
   <a href="https://github.com/elistrrdev/ETU-Macros/releases"><b>Download for Windows</b></a>
 </p>
 
+<p align="center">
+  <img src="assets/readme/showcase.webp" width="960" alt="ETU Macros: Speedglitch gets the key Q and is turned on, the sensitivity and the FPS are entered, two more macros are turned on with a double-click and the profile is switched to Prison Life">
+</p>
+
 ## What it does
 
 - **Macros for every game** - Freeze, Item Desync, Wall Helicopter High Jump, Lag Switch, Speedglitch, Item Unequip COM Offset, Press a Button, Wallhop, Smart Bunnyhop, Walless LHJ, Item Clip, Laugh Clip, Wall-Walk, Spam a Key, Ledge Bounce, Floor Bounce and Anti-AFK.
@@ -26,6 +30,10 @@
 - **Safe chatting** - macros on normal keys wait while you type in Roblox.
 - **Profiles** - save different settings and switch between them.
 - **Your design** - color presets or your own colors, borders, corner rounding, spacing and text size.
+
+<p align="center">
+  <img src="assets/readme/customize.webp" width="960" alt="The settings of ETU Macros: the color preset is changed to Light and then to Slate, the corners get round and the borders get thicker">
+</p>
 
 ## Install
 

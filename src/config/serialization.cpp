@@ -280,6 +280,7 @@ void Fields(T& s, V& v) {
     v("design", s.design);
     v("window", s.window);
     v("skip_admin_popup", s.skipAdminPopup);
+    v("search_updates", s.searchUpdates);
 }
 
 template <class T>

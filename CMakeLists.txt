@@ -11,7 +11,7 @@ set(CMAKE_CXX_FLAGS_RELEASE "/O2 /DNDEBUG")
 set(CMAKE_EXE_LINKER_FLAGS_RELEASE "/INCREMENTAL:NO /OPT:REF /OPT:ICF")
 
 file(GLOB_RECURSE ENGINE_SOURCES CONFIGURE_DEPENDS
-    src/core/*.cpp src/config/*.cpp src/platform/*.cpp src/macros/*.cpp)
+    src/core/*.cpp src/config/*.cpp src/platform/*.cpp src/macros/*.cpp src/update/*.cpp)
 file(GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS src/ui/*.cpp src/app/*.cpp)
 file(GLOB IMGUI_SOURCES CONFIGURE_DEPENDS third_party/imgui/*.cpp)
 
@@ -36,7 +36,7 @@ add_executable(ETU-Macros WIN32 ${APP_SOURCES} resources/etu.rc)
 etu_options(ETU-Macros)
 target_precompile_headers(ETU-Macros PRIVATE src/pch.hpp)
 target_link_libraries(ETU-Macros PRIVATE
-    etu-engine imgui advapi32 dwmapi gdi32 imm32 iphlpapi ole32 opengl32 shell32 user32 winmm ws2_32)
+    etu-engine imgui advapi32 bcrypt dwmapi gdi32 imm32 iphlpapi ole32 opengl32 shell32 user32 winhttp winmm ws2_32)
 target_link_options(ETU-Macros PRIVATE /MANIFEST:NO /GUARD:CF)
 set_property(SOURCE resources/etu.rc PROPERTY OBJECT_DEPENDS
     "${CMAKE_SOURCE_DIR}/resources/etu.manifest;${CMAKE_SOURCE_DIR}/resources/notices.txt;${CMAKE_SOURCE_DIR}/LICENSE;${CMAKE_SOURCE_DIR}/third_party/windivert/LICENSE.txt;${CMAKE_SOURCE_DIR}/assets/logo.ico;${CMAKE_SOURCE_DIR}/third_party/windivert/WinDivert.dll;${CMAKE_SOURCE_DIR}/third_party/windivert/WinDivert64.sys")

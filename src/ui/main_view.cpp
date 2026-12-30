@@ -1,6 +1,7 @@
 #include "ui/main_view.hpp"
 
 #include "ui/bottom_bar.hpp"
+#include "ui/category_bar.hpp"
 #include "ui/macro_list.hpp"
 #include "ui/macro_page.hpp"
 #include "ui/settings_page.hpp"
@@ -60,9 +61,13 @@ void MainView::DrawPanels() {
     const float bottom = std::floor(BottomBarHeight());
     const float list = std::floor(Px(kListWidth));
     const float middle = screen.y - top - bottom - line * 2.0f;
+    const float categories = std::floor(CategoryBarHeight(list));
 
     Panel("top", ImVec2(0.0f, 0.0f), ImVec2(screen.x, top), colors.panel, padding, kBarFlags, [&] { topBar.Draw(); });
-    Panel("list", ImVec2(0.0f, top + line), ImVec2(list, middle), colors.panel, ImVec2(0.0f, 0.0f), 0,
+    Panel("categories", ImVec2(0.0f, top + line), ImVec2(list, categories), colors.panel, padding, kBarFlags,
+        [&] { DrawCategoryBar(context_); });
+    Panel("list", ImVec2(0.0f, top + categories + line * 2.0f), ImVec2(list, middle - categories - line), colors.panel,
+        ImVec2(0.0f, 0.0f), 0,
         [&] { DrawMacroList(context_); });
 
     const char* page = context_.settingsOpen ? "settings" : "page";

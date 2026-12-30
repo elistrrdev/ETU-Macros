@@ -1,6 +1,7 @@
 #include "macros/catalog.hpp"
 
 #include "macros/actions.hpp"
+#include "macros/spin_loop.hpp"
 #include "platform/input.hpp"
 #include "platform/timing.hpp"
 
@@ -61,13 +62,14 @@ public:
                 Perform(*settings, targets, spinning);
             });
         }
-        if (context.spinning.load(std::memory_order_acquire)) {
-            actions::Spin(settings->speedglitch.pixels, settings->global.fps);
-        }
+        spin_.Update(context.workers, context.spinning.load(std::memory_order_acquire), *settings);
     }
+
+    void Pause() override { spin_.Stop(); }
 
 private:
     Edge edge_;
+    SpinLoop spin_;
 };
 
 }

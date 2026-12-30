@@ -47,6 +47,10 @@ bool IsAdmin() {
         CheckTokenMembership(nullptr, administrators.data(), &member) && member;
 }
 
+bool Restart() {
+    return Launch(L"open", ExecutablePath().wstring(), kRestartedArgument);
+}
+
 bool RestartAsAdmin() {
     return Launch(L"runas", ExecutablePath().wstring(), kRestartedArgument);
 }

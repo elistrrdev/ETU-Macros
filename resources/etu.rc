@@ -9,8 +9,8 @@
 1 24 "etu.manifest"
 
 1 VERSIONINFO
-FILEVERSION 1,0,0,0
-PRODUCTVERSION 1,0,0,0
+FILEVERSION 1,0,1,0
+PRODUCTVERSION 1,0,1,0
 FILEFLAGSMASK 0x3fL
 FILEFLAGS 0x0L
 FILEOS 0x40004L
@@ -23,12 +23,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "elistrrdev"
             VALUE "FileDescription", "ETU Macros"
-            VALUE "FileVersion", "1.0.0"
+            VALUE "FileVersion", "1.0.1"
             VALUE "InternalName", "ETU-Macros"
             VALUE "LegalCopyright", "Copyright (c) 2026 elistrrdev. All rights reserved."
             VALUE "OriginalFilename", "ETU-Macros.exe"
             VALUE "ProductName", "ETU Macros"
-            VALUE "ProductVersion", "1.0.0"
+            VALUE "ProductVersion", "1.0.1"
         END
     END
     BLOCK "VarFileInfo"

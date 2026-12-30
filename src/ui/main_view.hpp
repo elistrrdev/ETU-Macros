@@ -7,8 +7,9 @@ namespace etu::ui {
 
 class MainView {
 public:
-    MainView(Settings& settings, ProfileStore& profiles, SharedState& shared, LagSwitch& lagSwitch, InputHooks& hooks)
-        : context_{settings, profiles, shared, lagSwitch, KeyBinder(shared, hooks)} {}
+    MainView(Settings& settings, ProfileStore& profiles, SharedState& shared, LagSwitch& lagSwitch, const Updater& updater,
+        InputHooks& hooks)
+        : context_{settings, profiles, shared, lagSwitch, updater, KeyBinder(shared, hooks)} {}
 
     void Draw();
 

@@ -17,6 +17,7 @@ struct Preferences {
     Design design;
     WindowPlacement window;
     bool skipAdminPopup = false;
+    bool searchUpdates = true;
 
     bool operator==(const Preferences&) const = default;
 };

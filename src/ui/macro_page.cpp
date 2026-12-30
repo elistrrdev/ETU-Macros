@@ -63,7 +63,7 @@ void DrawInstanceButtons(UiContext& context, MacroId id) {
 }
 
 void DrawMacroPage(UiContext& context) {
-    const MacroId id = context.selected;
+    const MacroId id = context.Selected();
     int& instance = context.InstanceOf(id);
     instance = std::clamp(instance, 0, InstanceCount(context.settings, id) - 1);
 

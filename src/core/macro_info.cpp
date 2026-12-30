@@ -21,16 +21,22 @@ constexpr std::array<MacroInfo, kMacroCount> kInfos{{
     {"Smart Bunnyhop", "Keeps you hopping while you hold the key."},
     {"Floor Bounce", "Jumps much higher than normal from flat ground."},
     {"Lag Switch", "Blocks or delays your internet traffic for a moment."},
-    {"PL Prison Cell Window", "This macro automatically flicks 178 degrees on a prison cell window to easily escape."},
-    {"PL Table", "This macro will throw you onto the roof when you are positioned under the table on your right, in the outside."},
-    {"PL Bleachers", "This macro will throw you high in the air so you get over the electrical fence, in the outside."},
-    {"PL Bench press", "This macro will throw you high in the air so you get on the guards wall."},
+    {"Prison Cell Window", "This macro automatically flicks 178 degrees on a prison cell window to easily escape.", Category::PrisonLife},
+    {"Table", "This macro will throw you onto the roof when you are positioned under the table on your right, in the outside.", Category::PrisonLife},
+    {"Bleachers", "This macro will throw you high in the air so you get over the electrical fence, in the outside.", Category::PrisonLife},
+    {"Bench press", "This macro will throw you high in the air so you get on the guards wall.", Category::PrisonLife},
 }};
+
+constexpr std::array<const char*, kCategoryCount> kCategoryTitles{"General", "Prison Life"};
 
 }
 
 const MacroInfo& InfoOf(MacroId id) {
     return kInfos[static_cast<std::size_t>(id)];
+}
+
+const char* CategoryTitle(Category category) {
+    return kCategoryTitles[static_cast<std::size_t>(category)];
 }
 
 std::string InstanceTitle(MacroId id, int instance) {

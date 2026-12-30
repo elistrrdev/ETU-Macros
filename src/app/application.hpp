@@ -10,8 +10,11 @@
 #include "platform/timing.hpp"
 #include "ui/imgui_session.hpp"
 #include "ui/main_view.hpp"
+#include "update/updater.hpp"
 
 namespace etu {
+
+enum class ExitReason { Closed, RestartAsAdmin, RestartForUpdate };
 
 class Application {
 public:
@@ -19,7 +22,7 @@ public:
 
     bool IsReady() const { return window_.Handle() && graphics_.IsReady() && renderer_.IsReady(); }
     void Run();
-    bool WantsAdminRestart() const { return adminRestart_; }
+    ExitReason Reason() const { return exitReason_; }
 
 private:
     using Clock = std::chrono::steady_clock;
@@ -27,6 +30,9 @@ private:
     void Redraw();
     void DrawFrame();
     void ApplyChanges();
+    void RestartWhenAsked();
+    bool IsUnused() const;
+    void Exit(ExitReason reason);
     void SaveWhenIdle();
     void Save();
     bool IsBusy() const;
@@ -41,7 +47,7 @@ private:
 
     bool running_ = false;
     bool drawing_ = false;
-    bool adminRestart_ = false;
+    ExitReason exitReason_ = ExitReason::Closed;
 
     ui::ImGuiSession imgui_;
     Window window_;
@@ -52,6 +58,7 @@ private:
     InputHooks hooks_;
     LagSwitch lagSwitch_;
     LagOverlay overlay_;
+    Updater updater_;
     ui::MainView view_;
 
     Clock::time_point activeUntil_{};

@@ -83,11 +83,17 @@ void DrawChatSettings(UiContext& context) {
     IntRow("Delay between typed letters", global.typingDelayMs, GlobalSettings{}.typingDelayMs);
 }
 
+void DrawUpdateSettings(Preferences& preferences) {
+    Section("Updates");
+    Toggle("Look for a new version at every start and install it", preferences.searchUpdates);
+}
+
 void DrawGeneral(UiContext& context) {
     DrawWindowSettings(context.settings.global);
     DrawRobloxSettings(context);
     DrawAntiAfkSettings(context);
     DrawChatSettings(context);
+    DrawUpdateSettings(context.profiles.preferences);
 }
 
 void DrawPresets(Palette& colors) {

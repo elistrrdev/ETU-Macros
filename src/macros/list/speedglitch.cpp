@@ -1,7 +1,7 @@
 #include "macros/catalog.hpp"
 
-#include "macros/actions.hpp"
 #include "macros/loop_switch.hpp"
+#include "macros/spin_loop.hpp"
 
 namespace etu {
 
@@ -11,13 +11,14 @@ class Speedglitch final : public Macro {
 public:
     void Tick(MacroContext& context) override {
         const SpeedglitchSettings& settings = context.settings->speedglitch;
-        if (loop_.ShouldRun(context, settings.trigger, settings.hold)) {
-            actions::Spin(settings.pixels, context.settings->global.fps);
-        }
+        spin_.Update(context.workers, switch_.ShouldRun(context, settings.trigger, settings.hold), *context.settings);
     }
 
+    void Pause() override { spin_.Stop(); }
+
 private:
-    LoopSwitch loop_;
+    LoopSwitch switch_;
+    SpinLoop spin_;
 };
 
 }

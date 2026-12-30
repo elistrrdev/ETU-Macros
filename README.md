@@ -19,16 +19,17 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme/showcase.webp" width="960" alt="ETU Macros: Speedglitch gets the key Q and is turned on, the sensitivity and the FPS are entered, two more macros are turned on with a double-click and the profile is switched to Prison Life">
+  <img src="assets/readme/showcase.webp" width="960" alt="ETU Macros: Speedglitch gets the key Q and is turned on, the sensitivity and the FPS are entered, two more macros are turned on with a double-click, one of them in the category Prison Life, and the profile is switched to Prison Life">
 </p>
 
 ## What it does
 
 - **Macros for every game** - Freeze, Item Desync, Wall Helicopter High Jump, Lag Switch, Speedglitch, Item Unequip COM Offset, Press a Button, Wallhop, Smart Bunnyhop, Walless LHJ, Item Clip, Laugh Clip, Wall-Walk, Spam a Key, Ledge Bounce, Floor Bounce and Anti-AFK.
-- **Prison Life macros** - PL Prison Cell Window, PL Table, PL Bleachers and PL Bench press.
+- **Prison Life macros** - Prison Cell Window, Table, Bleachers and Bench press, in their own category.
 - **Your keys** - every macro has its own keybind, also with Ctrl, Shift, Alt, mouse buttons or the mouse wheel.
 - **Safe chatting** - macros on normal keys wait while you type in Roblox.
 - **Profiles** - save different settings and switch between them.
+- **Automatic updates** - ETU looks for a new version at every start and installs it.
 - **Your design** - color presets or your own colors, borders, corner rounding, spacing and text size.
 
 <p align="center">
@@ -41,9 +42,12 @@ Download `ETU-Macros.exe` from the [releases](https://github.com/elistrrdev/ETU-
 
 Enter your Roblox sensitivity and FPS at the top, pick a macro on the left, bind a key and turn it on. A double-click in the list turns a macro on or off, and a right click on a value sets it back to the default.
 
+The buttons above the list switch between the categories. Drag a macro to move it, and **Reset order** under the list brings the normal order back.
+
 ## Good to know
 
 - Your settings are in `ETUSettings.json`, right beside the exe. Delete it to start fresh.
+- The only thing ETU connects to is GitHub, to look for a new version. A new version starts when Roblox is closed, or when you click the button at the bottom left. You can turn this off under Settings, General.
 - Windows may show "Windows protected your PC" because the exe is not code signed. Click **More info** and then **Run anyway**.
 - Only the Lag Switch needs admin rights. While it is on, `WinDivert.dll` and `WinDivert64.sys` are beside the exe, because Windows can only load a driver from a real file.
 - ETU never touches the memory of Roblox. Using macros is still your own risk.

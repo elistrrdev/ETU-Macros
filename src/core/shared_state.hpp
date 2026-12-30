@@ -12,6 +12,7 @@ public:
     std::atomic<bool> robloxFound{false};
     std::atomic<bool> adminNeeded{false};
     std::atomic<bool> restartAsAdmin{false};
+    std::atomic<bool> restartForUpdate{false};
 
     void Publish(const Settings& settings) {
         settings_.store(std::make_shared<const Settings>(settings));

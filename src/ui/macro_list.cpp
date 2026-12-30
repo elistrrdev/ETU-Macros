@@ -1,5 +1,7 @@
 #include "ui/macro_list.hpp"
 
+#include "core/macro_order.hpp"
+
 namespace etu::ui {
 
 namespace {
@@ -76,6 +78,18 @@ void HandleReorder(Settings& settings, std::size_t position) {
     }
 }
 
+void DrawResetOrder(UiContext& context) {
+    if (HasDefaultOrder(context.settings, context.category)) {
+        return;
+    }
+    const ImVec2 padding = ImGui::GetStyle().WindowPadding;
+    ImGui::SetCursorPos(ImVec2(padding.x, ImGui::GetCursorPosY() + padding.y));
+    if (context.confirm.Draw("order", "Reset order", ImVec2(0.0f, 0.0f))) {
+        ResetOrder(context.settings, context.category);
+    }
+    ImGui::Dummy(ImVec2(0.0f, padding.y - ImGui::GetStyle().ItemSpacing.y));
+}
+
 }
 
 void DrawMacroList(UiContext& context) {
@@ -83,6 +97,9 @@ void DrawMacroList(UiContext& context) {
     const auto order = context.settings.order;
     for (std::size_t position = 0; position < order.size(); ++position) {
         const auto id = static_cast<MacroId>(order[position]);
+        if (InfoOf(id).category != context.category) {
+            continue;
+        }
         ImGui::PushID(order[position]);
         for (int instance = 0; instance < InstanceCount(context.settings, id); ++instance) {
             ImGui::PushID(instance);
@@ -95,6 +112,7 @@ void DrawMacroList(UiContext& context) {
         ImGui::PopID();
     }
     ImGui::PopStyleVar();
+    DrawResetOrder(context);
 }
 
 }

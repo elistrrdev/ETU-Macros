@@ -21,7 +21,7 @@ Application::Application()
     : profiles_(platform::ExecutableFolder() / kSettingsFile), settings_(profiles_.Open()), savedSettings_(settings_),
       publishedSettings_(settings_), savedPreferences_(profiles_.preferences),
       window_(profiles_.preferences.window, {[this] { Redraw(); }, [this] { Save(); }}), graphics_(window_.Handle()),
-      renderer_(graphics_.IsReady()), view_(settings_, profiles_, shared_, lagSwitch_, hooks_) {
+      renderer_(graphics_.IsReady()), view_(settings_, profiles_, shared_, lagSwitch_, updater_, hooks_) {
     WinDivertLibrary::RemoveFiles();
     shared_.Publish(settings_);
 }
@@ -33,6 +33,7 @@ void Application::Run() {
     window_.SetAlwaysOnTop(settings_.global.alwaysOnTop);
     window_.SetFrameColor(profiles_.preferences.design.colors.panel);
     window_.Show();
+    updater_.Start(profiles_.preferences.searchUpdates);
 
     while (window_.PumpMessages()) {
         const auto now = Clock::now();
@@ -104,10 +105,30 @@ void Application::ApplyChanges() {
     window_.SetOpacity(settings_.global.opacity);
     window_.SetAlwaysOnTop(settings_.global.alwaysOnTop);
     window_.SetFrameColor(profiles_.preferences.design.colors.panel);
-    if (shared_.restartAsAdmin.exchange(false, std::memory_order_acq_rel)) {
-        adminRestart_ = true;
-        window_.Close();
+    RestartWhenAsked();
+}
+
+void Application::RestartWhenAsked() {
+    if (exitReason_ != ExitReason::Closed) {
+        return;
     }
+    if (shared_.restartAsAdmin.exchange(false, std::memory_order_acq_rel)) {
+        Exit(ExitReason::RestartAsAdmin);
+        return;
+    }
+    const bool asked = shared_.restartForUpdate.exchange(false, std::memory_order_acq_rel);
+    if ((asked || IsUnused()) && updater_.Current().state == Updater::State::Ready) {
+        Exit(ExitReason::RestartForUpdate);
+    }
+}
+
+bool Application::IsUnused() const {
+    return !shared_.robloxFound.load(std::memory_order_acquire) && !lagSwitch_.IsRunning() && !IsBusy();
+}
+
+void Application::Exit(ExitReason reason) {
+    exitReason_ = reason;
+    window_.Close();
 }
 
 void Application::SaveWhenIdle() {
